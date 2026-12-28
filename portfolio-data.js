@@ -5,16 +5,16 @@
  */
 window.DEFAULT_PORTFOLIO_DATA = {
   profile: {
-    fullName: "Nguyễn Quốc Khánh",
+    fullName: "Trịnh Duy Quốc Khánh",
     tagline: "Sinh viên ngành Khoa học dữ liệu • Đam mê Phân tích dữ liệu, Machine Learning & Đạo đức AI",
     major: "Khoa học dữ liệu (Data Science)",
-    school: "Khoa Công nghệ thông tin & Khoa học dữ liệu • Khóa 2026",
+    school: "Trường Đại học Khoa học tự nhiên • Khóa 2026",
     hobbies: [
       "Phân tích dữ liệu thể thao & trực quan hóa biểu đồ",
       "Nghiên cứu AI tạo sinh & tự động hóa quy trình",
-      "Đọc sách khoa học, cờ vua và nhiếp ảnh"
+      "Đọc sách khoa học, cờ vua"
     ],
-    bio: "Xin chào! Mình là Nguyễn Quốc Khánh, sinh viên theo đuổi chuyên ngành Khoa học dữ liệu. Trong kỷ nguyên dữ liệu lớn và trí tuệ nhân tạo tạo sinh, mình tin rằng năng lực số bài bản — từ tổ chức hệ thống tệp khoa học, truy vấn và thẩm định nguồn tin học thuật, thiết kế câu lệnh AI hiệu quả, cộng tác trực tuyến đến tuân thủ tuyệt đối liêm chính học thuật — chính là nền tảng cốt lõi để trở thành một Data Scientist chuyên nghiệp và đáng tin cậy.",
+    bio: "Xin chào! Mình là Trịnh Duy Quốc Khánh, sinh viên theo đuổi chuyên ngành Khoa học dữ liệu. Trong kỷ nguyên dữ liệu lớn và trí tuệ nhân tạo tạo sinh, mình tin rằng năng lực số bài bản — từ tổ chức hệ thống tệp khoa học, truy vấn và thẩm định nguồn tin học thuật, thiết kế câu lệnh AI hiệu quả, cộng tác trực tuyến đến tuân thủ tuyệt đối liêm chính học thuật — chính là nền tảng cốt lõi để trở thành một Data Scientist chuyên nghiệp và đáng tin cậy.",
     learningGoals: [
       "Làm chủ nền tảng Toán xác suất thống kê, Python, SQL và quy trình xử lý dữ liệu sạch (Data Wrangling & EDA).",
       "Rèn luyện năng lực tìm kiếm, đánh giá nguồn tài liệu khoa học từ IEEE, arXiv, ACM theo tiêu chuẩn phản biện học thuật.",
