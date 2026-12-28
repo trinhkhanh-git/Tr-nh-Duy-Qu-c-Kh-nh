@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chi tiết Bài tập | Portfolio Kỹ năng số</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Giới thiệu</a>
+        <span>/</span>
+        <a href="du-an.html">Dự án</a>
+        <span>/</span>
+        <span id="crumb-title">Bài tập</span>
+      </div>
+      <h1 id="banner-title">Chi tiết Bài tập</h1>
+      <p id="banner-sub"></p>
+
+      <div class="exercise-pills" id="exercise-nav-pills"></div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div id="single-exercise-container"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:24px;">
+        <div id="prev-link-wrap"></div>
+        <a href="du-an.html" class="btn btn-ghost">← Quay lại toàn bộ Trang Dự án</a>
+        <div id="next-link-wrap"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/portfolio-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const { getPortfolioData, renderNavbar, renderFooter, renderExerciseBlock, bindAttachmentPreviews, escapeHtml } = window.PortfolioApp;
+      renderNavbar("projects");
+      renderFooter();
+
+      const params = new URLSearchParams(window.location.search);
+      const baiId = Math.min(6, Math.max(1, Number(params.get("bai")) || 1));
+
+      const data = getPortfolioData();
+      const exercises = data.exercises || [];
+      const current = exercises.find(e => e.id === baiId) || exercises[0];
+
+      document.title = `${current.code}: ${current.shortTitle} | Portfolio`;
+      document.getElementById("crumb-title").textContent = current.code;
+      document.getElementById("banner-title").textContent = `${current.code} — ${current.shortTitle}`;
+      document.getElementById("banner-sub").textContent = current.moduleRef;
+
+      document.getElementById("exercise-nav-pills").innerHTML = exercises.map(ex => `
+        <a href="bai-tap.html?bai=${ex.id}" class="exercise-pill ${ex.id === current.id ? "active" : ""}">
+          Bài ${ex.id}
+        </a>
+      `).join("");
+
+      document.getElementById("single-exercise-container").innerHTML = renderExerciseBlock(current, false);
+      bindAttachmentPreviews(data);
+
+      const prev = exercises.find(e => e.id === current.id - 1);
+      const next = exercises.find(e => e.id === current.id + 1);
+      document.getElementById("prev-link-wrap").innerHTML = prev
+        ? `<a href="bai-tap.html?bai=${prev.id}" class="btn btn-secondary">← Bài ${prev.id}: ${escapeHtml(prev.shortTitle)}</a>`
+        : "";
+      document.getElementById("next-link-wrap").innerHTML = next
+        ? `<a href="bai-tap.html?bai=${next.id}" class="btn btn-primary">Bài ${next.id}: ${escapeHtml(next.shortTitle)} →</a>`
+        : `<a href="tong-ket.html" class="btn btn-accent">Đến Trang Tổng kết →</a>`;
+    })();
+  </script>
+</body>
+</html>

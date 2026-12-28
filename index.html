@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giới thiệu | Portfolio Kỹ năng số - Khoa học dữ liệu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main>
+    <!-- Hero / Giới thiệu bản thân -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span>●</span>
+            <span>Digital Literacy Portfolio • Data Science Track</span>
+          </div>
+          <h1 class="hero-title">
+            Xin chào, mình là <span class="gradient-text" id="hero-name">Quốc Khánh</span>
+          </h1>
+          <p class="hero-lead" id="hero-bio"></p>
+
+          <div class="hero-cta">
+            <a href="du-an.html" class="btn btn-primary">Khám phá 6 Bài tập Dự án →</a>
+            <a href="tong-ket.html" class="btn btn-secondary">Xem Trang Tổng kết</a>
+            <a href="quan-ly.html" class="btn btn-ghost">Đẩy tài liệu của tôi</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <strong>6 / 6</strong>
+              <span>Bài tập thành phần</span>
+            </div>
+            <div class="stat-chip">
+              <strong id="evidence-count">0 tệp</strong>
+              <span>Minh chứng đã đính kèm</span>
+            </div>
+            <div class="stat-chip">
+              <strong>100%</strong>
+              <span>Cam kết liêm chính học thuật</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="profile-card">
+          <div class="profile-header">
+            <div class="avatar-box" id="profile-avatar">QK</div>
+            <div class="profile-meta">
+              <h2 id="profile-fullname">Quốc Khánh</h2>
+              <p id="profile-tagline"></p>
+            </div>
+          </div>
+          <ul class="info-list">
+            <li class="info-item">
+              <span class="label">Ngành học</span>
+              <span class="value" id="profile-major"></span>
+            </li>
+            <li class="info-item">
+              <span class="label">Đơn vị đào tạo</span>
+              <span class="value" id="profile-school"></span>
+            </li>
+            <li class="info-item">
+              <span class="label">Sở thích cá nhân</span>
+              <div class="tag-list" id="profile-hobbies" style="margin-top:4px;"></div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Mục tiêu học tập, Định hướng & Mục tiêu Portfolio -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Mục tiêu học tập &amp; Định hướng Portfolio</h2>
+            <p>Kết nối lộ trình phát triển cá nhân trong ngành Khoa học dữ liệu với giá trị lưu trữ, chia sẻ tri thức của Portfolio số.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card goal-card">
+            <h3><span class="badge badge-primary">01</span> Mục tiêu học tập</h3>
+            <ul id="learning-goals" style="margin:0; padding-left:18px; color:var(--text-secondary); display:grid; gap:8px;"></ul>
+          </div>
+
+          <div class="card goal-card">
+            <h3><span class="badge badge-accent">02</span> Định hướng phát triển</h3>
+            <p id="career-direction"></p>
+            <div class="tag-list">
+              <span class="tag">Python &amp; SQL</span>
+              <span class="tag">Data Visualization</span>
+              <span class="tag">Responsible AI</span>
+              <span class="tag">Research Integrity</span>
+            </div>
+          </div>
+
+          <div class="card goal-card">
+            <h3><span class="badge badge-emerald">03</span> Mục tiêu của Portfolio</h3>
+            <ul id="portfolio-goals" style="margin:0; padding-left:18px; color:var(--text-secondary); display:grid; gap:8px;"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bản đồ Năng lực số -->
+    <section class="section section-alt">
+      <div class="container grid-2" style="align-items:center;">
+        <div>
+          <span class="badge badge-primary" style="margin-bottom:10px;">Hệ thống năng lực số</span>
+          <h2 style="margin:0 0 12px; font-size:1.65rem;">6 Trụ cột Kỹ năng số cho Khoa học dữ liệu</h2>
+          <p style="color:var(--text-secondary); margin:0 0 16px;">
+            Portfolio này không chỉ tập hợp bài tập rời rạc mà thể hiện chu trình làm việc khép kín của người làm dữ liệu: từ quản trị tệp tin sạch sẽ, tìm kiếm và thẩm định nguồn học thuật, tối ưu câu lệnh AI, cộng tác nhóm trực tuyến, sáng tạo nội dung số đến tuân thủ đạo đức và liêm chính học thuật.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="du-an.html" class="btn btn-primary">Xem chi tiết 6 bài tập</a>
+            <a href="quan-ly.html" class="btn btn-secondary">Tùy chỉnh thông tin cá nhân</a>
+          </div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <h3 style="margin:0 0 8px; font-size:1rem;">Biểu đồ Radar Năng lực</h3>
+          <div id="home-radar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Liên kết nhanh đến 6 Bài tập đã hoàn thành -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Hệ thống Bài tập Thành phần (Bài 1 – Bài 6)</h2>
+            <p>Nhấn vào từng thẻ để xem mục tiêu, quy trình thực hiện, sản phẩm trực quan và minh chứng đính kèm của mỗi bài.</p>
+          </div>
+          <a href="du-an.html" class="btn btn-secondary">Mở toàn bộ Trang Dự án →</a>
+        </div>
+
+        <div class="grid-3" id="home-projects-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/portfolio-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const { getPortfolioData, renderNavbar, renderFooter, renderCompetencyRadar, escapeHtml, sanitizeUrl } = window.PortfolioApp;
+      renderNavbar("home");
+      renderFooter();
+
+      const data = getPortfolioData();
+      const p = data.profile || {};
+
+      document.getElementById("hero-name").textContent = p.fullName || "Quốc Khánh";
+      document.getElementById("hero-bio").textContent = p.bio || "";
+      document.getElementById("profile-fullname").textContent = p.fullName || "Quốc Khánh";
+      document.getElementById("profile-tagline").textContent = p.tagline || "";
+      document.getElementById("profile-major").textContent = p.major || "Khoa học dữ liệu";
+      document.getElementById("profile-school").textContent = p.school || "";
+      document.getElementById("career-direction").textContent = p.careerDirection || "";
+
+      const avatarBox = document.getElementById("profile-avatar");
+      const safeAvatar = sanitizeUrl(p.avatarUrl);
+      if (safeAvatar) {
+        avatarBox.innerHTML = `<img src="${escapeHtml(safeAvatar)}" alt="${escapeHtml(p.fullName)}" />`;
+      } else {
+        const initials = (p.fullName || "QK").trim().split(/\s+/).slice(-2).map(w => w[0]?.toUpperCase() || "").join("");
+        avatarBox.textContent = initials || "QK";
+      }
+
+      document.getElementById("profile-hobbies").innerHTML = (p.hobbies || [])
+        .map(h => `<span class="tag">${escapeHtml(h)}</span>`).join("");
+
+      document.getElementById("learning-goals").innerHTML = (p.learningGoals || [])
+        .map(g => `<li>${escapeHtml(g)}</li>`).join("");
+
+      document.getElementById("portfolio-goals").innerHTML = (p.portfolioGoals || [])
+        .map(g => `<li>${escapeHtml(g)}</li>`).join("");
+
+      const totalEvidence = (data.exercises || []).reduce((sum, ex) => sum + (ex.attachments?.length || 0), 0);
+      document.getElementById("evidence-count").textContent = `${totalEvidence} tệp`;
+
+      renderCompetencyRadar("home-radar", data.competencies || []);
+
+      const grid = document.getElementById("home-projects-grid");
+      grid.innerHTML = (data.exercises || []).map((ex) => {
+        const attCount = ex.attachments?.length || 0;
+        const statusBadge = attCount > 0
+          ? `<span class="badge badge-emerald">${attCount} minh chứng</span>`
+          : `<span class="badge badge-amber">Chờ đẩy tài liệu</span>`;
+        return `
+          <div class="card card-hover project-card">
+            <div>
+              <div class="project-card-top">
+                <div class="project-num">0${ex.id}</div>
+                ${statusBadge}
+              </div>
+              <p class="project-subtitle" style="margin-top:12px;">${escapeHtml(ex.code)} • ${escapeHtml(ex.moduleRef)}</p>
+              <h3>${escapeHtml(ex.shortTitle)}</h3>
+              <p class="project-desc">${escapeHtml(ex.objective)}</p>
+            </div>
+            <div class="project-footer">
+              <a href="bai-tap.html?bai=${ex.id}" class="btn btn-primary btn-sm">Xem chi tiết</a>
+              <a href="du-an.html#bai-${ex.id}" class="btn btn-ghost btn-sm">Mở tại Dự án</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    })();
+  </script>
+</body>
+</html>

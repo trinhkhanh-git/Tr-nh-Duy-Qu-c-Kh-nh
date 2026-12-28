@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trang Tổng kết | Portfolio Kỹ năng số</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Giới thiệu</a>
+        <span>/</span>
+        <span>Trang Tổng kết</span>
+      </div>
+      <h1>Trang Tổng kết &amp; Chiêm nghiệm Dự án</h1>
+      <p>Ghi lại trải nghiệm, những kiến thức – kỹ năng quan trọng nhất, điểm tâm đắc, thách thức đã vượt qua và định hướng tiếp theo.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <!-- Trải nghiệm & Cảm nhận -->
+      <div class="card" style="margin-bottom:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+          <h2 style="margin:0; font-size:1.35rem;">1. Trải nghiệm và cảm nhận cá nhân</h2>
+          <a href="quan-ly.html?tab=summary" class="btn btn-ghost btn-sm">Chỉnh sửa tổng kết</a>
+        </div>
+        <p id="ref-experience" style="color:var(--text-secondary); margin:0; font-size:1rem;"></p>
+      </div>
+
+      <!-- Kiến thức & Kỹ năng quan trọng + Radar -->
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card">
+          <h2 style="margin:0 0 14px; font-size:1.3rem;">2. Kiến thức &amp; Kỹ năng quan trọng nhất đã học</h2>
+          <ul id="ref-learnings" style="margin:0; padding-left:20px; display:grid; gap:10px; color:var(--text-secondary);"></ul>
+        </div>
+        <div class="card" style="text-align:center;">
+          <h3 style="margin:0 0 6px; font-size:1.05rem;">Tổng hợp Mức độ làm chủ Kỹ năng số</h3>
+          <div id="summary-radar"></div>
+        </div>
+      </div>
+
+      <!-- Điểm tâm đắc & Thách thức -->
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card" style="border-top:4px solid var(--emerald);">
+          <span class="badge badge-emerald" style="margin-bottom:10px;">Điểm nhấn tự hào</span>
+          <h2 style="margin:0 0 10px; font-size:1.25rem;">3. Điểm cảm thấy tâm đắc nhất</h2>
+          <p id="ref-proudest" style="margin:0; color:var(--text-secondary);"></p>
+        </div>
+
+        <div class="card" style="border-top:4px solid var(--amber);">
+          <span class="badge badge-amber" style="margin-bottom:10px;">Bài học vượt khó</span>
+          <h2 style="margin:0 0 10px; font-size:1.25rem;">4. Thách thức gặp phải &amp; Cách giải quyết</h2>
+          <p id="ref-challenges" style="margin:0; color:var(--text-secondary);"></p>
+        </div>
+      </div>
+
+      <!-- Định hướng & Checklist hoàn thiện -->
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin:0 0 10px; font-size:1.25rem;">5. Kế hoạch phát triển tiếp theo</h2>
+          <p id="ref-future" style="margin:0 0 16px; color:var(--text-secondary);"></p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="du-an.html" class="btn btn-primary btn-sm">Xem lại 6 Bài tập</a>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">In / Xuất PDF Portfolio</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 12px; font-size:1.25rem;">Kiểm tra hoàn thiện &amp; Liêm chính</h2>
+          <div id="readiness-checklist" style="display:grid; gap:8px;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/portfolio-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const { getPortfolioData, renderNavbar, renderFooter, renderCompetencyRadar, escapeHtml } = window.PortfolioApp;
+      renderNavbar("summary");
+      renderFooter();
+
+      const data = getPortfolioData();
+      const r = data.reflection || {};
+
+      document.getElementById("ref-experience").textContent = r.experience || "";
+      document.getElementById("ref-proudest").textContent = r.proudestPoints || "";
+      document.getElementById("ref-challenges").textContent = r.challenges || "";
+      document.getElementById("ref-future").textContent = r.futurePlan || "";
+      document.getElementById("ref-learnings").innerHTML = (r.keyLearnings || [])
+        .map(item => `<li>${escapeHtml(item)}</li>`).join("");
+
+      renderCompetencyRadar("summary-radar", data.competencies || []);
+
+      const checkEl = document.getElementById("readiness-checklist");
+      checkEl.innerHTML = (data.exercises || []).map(ex => {
+        const hasAtt = (ex.attachments?.length || 0) > 0;
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:var(--bg-subtle); border-radius:8px; font-size:0.88rem;">
+            <a href="bai-tap.html?bai=${ex.id}" style="font-weight:600; color:var(--text);">
+              Bài ${ex.id}: ${escapeHtml(ex.shortTitle)}
+            </a>
+            ${hasAtt
+              ? `<span class="badge badge-emerald">✓ Đã có ${ex.attachments.length} minh chứng</span>`
+              : `<a href="quan-ly.html?bai=${ex.id}" class="badge badge-amber">Chưa đẩy tệp →</a>`}
+          </div>
+        `;
+      }).join("");
+    })();
+  </script>
+</body>
+</html>
